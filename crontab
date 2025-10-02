@@ -1,0 +1,10 @@
+# SSPanel Cron Jobs
+*/1 * * * * php /var/www/sspanel/xcat SendMail
+*/1 * * * * php /var/www/sspanel/xcat Job CheckJob
+0 0 * * * php /var/www/sspanel/xcat Job DailyJob
+# 5 0 * * 0 php /var/www/sspanel/xcat Job WeeklyJob
+# 30 22 * * * php /var/www/sspanel/xcat SendDiaryMail
+*/1 * * * * php /var/www/sspanel/xcat DetectGFW
+# */1 * * * * php /var/www/sspanel/xcat DetectRule
+*/1 * * * * php /var/www/sspanel/xcat AutoBackup
+# 0 */6 * * * php /var/www/sspanel/xcat ClientProfiles

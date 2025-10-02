@@ -1,0 +1,8 @@
+# SSPanel-UIM Cron Jobs
+30 22 * * * /usr/bin/php /var/www/sspanel/xcat job:senddiarymail
+0 0 * * * /usr/bin/php /var/www/sspanel/xcat job:dailyjob
+0 */1 * * * /usr/bin/php /var/www/sspanel/xcat job:CheckJob
+*/20 * * * * /usr/bin/php /var/www/sspanel/xcat job:UserJob
+*/5 * * * * /usr/bin/php /var/www/sspanel/xcat job:detectGFW
+*/1 * * * * /usr/bin/php /var/www/sspanel/xcat job:syncnasnode
+*/1 * * * * /usr/bin/php /var/www/sspanel/xcat job:syncnode

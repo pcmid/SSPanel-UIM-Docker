@@ -1,0 +1,23 @@
+services:
+  sspanel-allinone:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    volumes:
+      - ./data/storage:/var/www/sspanel/storage
+      - ./data/mysql:/var/lib/mysql
+      - ./data/redis:/var/lib/redis
+      - ./config:/var/www/sspanel/config
+    environment:
+      - TZ=Asia/Shanghai
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+
+# All data volumes are now mapped to /data/sspanel-allinone directory on host
