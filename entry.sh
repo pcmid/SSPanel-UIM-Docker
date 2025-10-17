@@ -25,11 +25,8 @@ done
 cd /var/www/sspanel
 
 echo "Initializing SSPanel database..."
-
-# 尝试运行 Migration new，如果数据库为空会成功
-# 如果数据库不为空，会失败并继续执行 latest
-sudo -u www-data php xcat Migration new 2>/dev/null || \
-    sudo -u www-data php xcat Migration latest
+sudo -u www-data php xcat Migration new 2>/dev/null
+sudo -u www-data php xcat Migration latest
 
 # 导入设置
 sudo -u www-data php xcat Tool importSetting

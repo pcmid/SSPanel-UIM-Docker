@@ -65,12 +65,11 @@ if ! mysql sspanel -e "SHOW TABLES" 2>/dev/null | grep -q user; then
     echo "Initializing SSPanel database..."
     
     sudo -u www-data php xcat Migration new
+    sudo -u www-data php xcat Migration latest
     sudo -u www-data php xcat Tool importSetting
     
-    if [ -n "$SSP_ADMIN" ]; then
-      echo "Creating admin user..."
-      echo -e "$SSP_ADMIN\n$SSP_ADMIN_PASS\ny\n" | sudo -u www-data php xcat Tool createAdmin || echo "Admin user creation failed or already exists"
-    fi
+    echo "Creating admin user..."
+    echo -e "$SSP_ADMIN\n$SSP_ADMIN_PASS\ny\n" | sudo -u www-data php xcat Tool createAdmin || echo "Admin user creation failed or already exists"
     echo "SSPanel database initialization completed."
 else
     echo "Migrating SSPanel database..."
